@@ -18,18 +18,18 @@ export const Header: React.FC = () => {
   const isContact = pathname.startsWith("/contact");
 
   return (
-    <header className="py-4 flex flex-wrap items-center justify-between gap-4">
+    <header className="py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
       {/* Brand / Left */}
       <Link
         href="/"
-        className="text-[14.5px] font-semibold text-text tracking-tight hover:opacity-75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-sm inline-flex items-center gap-2"
+        className="text-[14.5px] font-semibold text-text tracking-tight hover:opacity-75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-sm inline-flex items-center gap-2 shrink-0"
       >
         <span className="w-2 h-2 rounded-full bg-accent/80" aria-hidden="true" />
         <span>{t("brand")}</span>
       </Link>
 
       {/* Right Nav */}
-      <nav className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-[13px] text-muted">
+      <nav className="flex flex-wrap items-center gap-x-2 sm:gap-x-3.5 gap-y-2 text-[13px] text-muted">
         <Link
           href="/ventures"
           className={

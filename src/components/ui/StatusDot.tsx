@@ -30,9 +30,9 @@ export const StatusDot: React.FC<StatusDotProps> = ({
           className
         )}
       >
-        <span className="relative flex h-1.5 w-1.5 shrink-0">
+        <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
           {status === "live" && (
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           )}
           <span
             className={clsx("relative inline-flex rounded-full h-1.5 w-1.5", {
@@ -54,9 +54,9 @@ export const StatusDot: React.FC<StatusDotProps> = ({
         className
       )}
     >
-      <span className="relative flex h-1.5 w-1.5 shrink-0">
+      <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
         {status === "live" && (
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
         )}
         <span
           className={clsx("relative inline-flex rounded-full h-1.5 w-1.5", {

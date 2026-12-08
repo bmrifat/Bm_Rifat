@@ -83,7 +83,7 @@ export function VentureArchitecturePreview({
         {/* Toggle Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-live animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-live animate-pulse motion-reduce:animate-none" aria-hidden="true" />
             <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted font-semibold">
               {isBn ? "লাইভ আর্কিটেকচার ফ্লোচার্ট" : "Live Architectural Flowchart"}
             </span>
@@ -206,7 +206,7 @@ export function VentureArchitecturePreview({
       {/* Toggle Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-building animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-building animate-pulse motion-reduce:animate-none" aria-hidden="true" />
           <span className="font-mono text-[11.5px] uppercase tracking-wider text-muted font-semibold">
             {isBn ? "লাইভ আর্কিটেকচার ফ্লোচার্ট" : "SaaS Engineering Engine"}
           </span>

@@ -192,7 +192,7 @@ export const AdminDashboard: React.FC = () => {
   if (loading && !stats) {
     return (
       <div className="py-24 text-center space-y-3 font-mono text-sm text-muted">
-        <div className="inline-block w-6 h-6 border-2 border-gold border-t-transparent rounded-full animate-spin" />
+        <div className="inline-block w-6 h-6 border-2 border-gold border-t-transparent rounded-full animate-spin motion-reduce:animate-none" aria-hidden="true" />
         <p>Loading telemetry stream...</p>
       </div>
     );

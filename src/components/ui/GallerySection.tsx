@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useId } from "react";
+import React, { useState, useEffect, useCallback, useId, useRef } from "react";
 import Image from "next/image";
 import {
   GalleryItem,
@@ -31,6 +31,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
 }) => {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  const closeLightbox = useCallback(() => {
+    setSelectedIndex(null);
+    setTimeout(() => previousFocusRef.current?.focus(), 0);
+  }, []);
 
   const loc = isBn ? "bn" : "en";
 
@@ -52,7 +58,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
       if (selectedIndex === null) return;
 
       if (e.key === "Escape") {
-        setSelectedIndex(null);
+        closeLightbox();
       } else if (e.key === "ArrowLeft") {
         setSelectedIndex((prev) =>
           prev !== null ? (prev === 0 ? filteredItems.length - 1 : prev - 1) : null
@@ -63,11 +69,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
         );
       }
     },
-    [selectedIndex, filteredItems.length]
+    [selectedIndex, filteredItems.length, closeLightbox]
   );
 
   useEffect(() => {
     if (selectedIndex !== null) {
+      if (!previousFocusRef.current) {
+        previousFocusRef.current = document.activeElement as HTMLElement | null;
+      }
       window.addEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "hidden";
     } else {
@@ -80,11 +89,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
   }, [selectedIndex, handleKeyDown]);
 
   const openItem = (index: number) => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     setSelectedIndex(index);
-  };
-
-  const closeLightbox = () => {
-    setSelectedIndex(null);
   };
 
   const nextItem = (e: React.MouseEvent) => {
@@ -261,7 +267,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
           {/* Main Modal Card */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-surface rounded-2xl border border-border/80 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+            className="relative w-full max-w-4xl bg-surface rounded-2xl border border-border/80 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col animate-modalIn"
           >
             {/* Modal Top Bar */}
             <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-border/70 bg-surface/90 backdrop-blur-sm z-10 shrink-0">

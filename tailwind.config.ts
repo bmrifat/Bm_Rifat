@@ -31,12 +31,17 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["Inter", "var(--font-inter)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        serif: ["Georgia", "'Palatino Linotype'", "'Book Antiqua'", "Palatino", "serif"],
         bengali: ["'Anek Bangla'", "var(--font-bengali)", "sans-serif"],
+      },
+      spacing: {
+        4.5: "1.125rem",
       },
       maxWidth: {
         reading: "680px",
       },
       boxShadow: {
+        xs: "0 1px 2px 0 rgba(0, 0, 0, 0.04)",
         soft: "0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03)",
         glow: "0 12px 36px -8px rgba(143, 99, 25, 0.12)",
       },

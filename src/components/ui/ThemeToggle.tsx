@@ -13,7 +13,7 @@ export const ThemeToggle: React.FC = () => {
   }, []);
 
   if (!mounted) {
-    return <span className="w-4 h-4 inline-block" />;
+    return <span className="w-9 h-9 inline-block shrink-0" aria-hidden="true" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -22,11 +22,11 @@ export const ThemeToggle: React.FC = () => {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="w-8 h-8 rounded-lg bg-surface/60 border border-border/70 hover:border-gold/50 hover:bg-surface text-muted hover:text-gold transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 cursor-pointer"
+      className="w-9 h-9 rounded-lg bg-surface/60 border border-border/70 hover:border-gold/50 hover:bg-surface text-muted hover:text-gold transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 cursor-pointer shrink-0"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+      {isDark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
     </button>
   );
 };

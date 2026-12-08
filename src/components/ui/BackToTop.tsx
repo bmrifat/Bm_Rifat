@@ -42,7 +42,7 @@ export function BackToTop({ isBn = false }: BackToTopProps) {
       aria-label={isBn ? "উপরে যান" : "Back to top"}
       title={isBn ? "উপরে যান ↑" : "Back to top ↑"}
     >
-      <span className="rotate-90 inline-block">
+      <span className="rotate-90 inline-block" aria-hidden="true">
         <ArrowLeft className="w-4 h-4" />
       </span>
     </button>

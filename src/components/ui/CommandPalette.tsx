@@ -38,12 +38,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Close palette
+  // Close palette and restore focus
   const close = useCallback(() => {
     setIsOpen(false);
     setQuery("");
     setSelectedIndex(0);
+    setTimeout(() => previousFocusRef.current?.focus(), 0);
   }, []);
 
   // Keyboard shortcut listener (Cmd+K / Ctrl+K)
@@ -64,6 +66,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   // Focus input when opened
   useEffect(() => {
     if (isOpen) {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       setTimeout(() => inputRef.current?.focus(), 50);
       document.body.style.overflow = "hidden";
     } else {
@@ -201,11 +204,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label={isBn ? "কমান্ড প্যালেট খুলুন (Cmd+K)" : "Open command palette (Cmd+K)"}
-        className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-surface-subtle/80 hover:bg-surface border border-border/80 text-muted hover:text-text transition-all text-[11.5px] font-mono group"
+        className="h-9 inline-flex items-center gap-2 px-3 rounded-lg bg-surface/60 hover:bg-surface border border-border/70 hover:border-gold/50 text-muted hover:text-text transition-all text-[11.5px] font-mono group shrink-0 cursor-pointer"
       >
         <Search className="w-3.5 h-3.5 text-muted/70 group-hover:text-accent transition-colors" aria-hidden="true" />
         <span className="hidden sm:inline">{isBn ? "অনুসন্ধান" : "Search"}</span>
-        <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-surface border border-border/70 text-[10px] text-muted/80">
+        <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-surface border border-border/70 text-[10px] text-muted/80">
           ⌘K
         </kbd>
       </button>
@@ -216,11 +219,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={isBn ? "কমান্ড প্যালেট" : "Command Palette"}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-sm animate-fadeIn"
           onClick={close}
         >
           <div
-            className="w-full max-w-lg bg-surface border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150"
+            className="w-full max-w-lg bg-surface border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh] animate-modalIn"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Search Input Bar */}

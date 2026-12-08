@@ -18,7 +18,7 @@ export const LangSwitch: React.FC = () => {
     <button
       type="button"
       onClick={handleToggle}
-      className="h-8 px-2.5 rounded-lg bg-surface/60 border border-border/70 hover:border-gold/50 hover:bg-surface text-xs text-muted hover:text-text transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 cursor-pointer"
+      className="h-9 px-3 rounded-lg bg-surface/60 border border-border/70 hover:border-gold/50 hover:bg-surface text-xs text-muted hover:text-text transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 cursor-pointer shrink-0"
       aria-label={locale === "en" ? "Switch to Bengali" : "Switch to English"}
       title={locale === "en" ? "বাংলা ভাষায় দেখুন" : "View in English"}
     >

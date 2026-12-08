@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import {
   Mic,
   BookOpen,
@@ -66,14 +66,17 @@ export function PassionsSection({
 }: PassionsSectionProps) {
   const [selectedGroup, setSelectedGroup] = useState<string>("all");
   const [isBookshelfOpen, setIsBookshelfOpen] = useState(false);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const loc = isBn ? "bn" : "en";
 
   const closeBookshelf = useCallback(() => {
     setIsBookshelfOpen(false);
+    setTimeout(() => previousFocusRef.current?.focus(), 0);
   }, []);
 
   useEffect(() => {
     if (!isBookshelfOpen) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeBookshelf();
     };
@@ -207,11 +210,11 @@ export function PassionsSection({
           role="dialog"
           aria-modal="true"
           aria-label={isBn ? "প্রিয় গ্রন্থতালিকা" : "Curated Bookshelf"}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fadeIn"
           onClick={closeBookshelf}
         >
           <div
-            className="relative max-w-xl w-full bg-surface border border-border/90 rounded-2xl sm:rounded-3xl shadow-2xl p-5 sm:p-7 max-h-[85vh] overflow-y-auto space-y-6"
+            className="relative max-w-xl w-full bg-surface border border-border/90 rounded-2xl sm:rounded-3xl shadow-2xl p-5 sm:p-7 max-h-[85vh] overflow-y-auto space-y-6 animate-modalIn"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
