@@ -151,21 +151,6 @@ export function PortraitLightbox({
                 unoptimized
                 className="w-full h-auto max-h-[80vh] object-contain sm:object-cover mx-auto"
               />
-
-              {/* Bottom Glassmorphic Editorial Seal */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-4 sm:p-5 flex items-end justify-between text-white select-none">
-                <div className="space-y-0.5">
-                  <p className="font-serif italic text-sm sm:text-base tracking-wide text-amber-200/95 font-medium">
-                    &ldquo;Dream Big, Build Bigger&rdquo;
-                  </p>
-                  <p className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-white/80">
-                    Tech · Innovation · Impact
-                  </p>
-                </div>
-                <span className="text-[11px] font-mono text-white/85 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-                  {name}
-                </span>
-              </div>
             </div>
           </div>
         </div>
