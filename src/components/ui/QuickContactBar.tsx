@@ -35,16 +35,16 @@ export const QuickContactBar: React.FC<QuickContactBarProps> = ({
   };
 
   return (
-    <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
+    <div className="pt-1 flex flex-wrap items-center gap-2.5 text-[13px] sm:text-sm">
       {/* Email with direct copy trigger */}
       <div className="inline-flex items-center rounded-full bg-surface border border-border/80 text-text shadow-soft group transition-all hover:border-gold/60">
         <a
           href={`mailto:${email}`}
-          className="inline-flex items-center gap-1.5 pl-3 py-1.5 pr-2 hover:text-accent transition-colors"
+          className="inline-flex items-center gap-1.5 pl-3.5 py-2 pr-2 hover:text-accent transition-colors"
           title={isBn ? "সরাসরি ইমেইল করুন" : "Send direct email"}
         >
-          <Mail className="w-3.5 h-3.5 text-muted/70 group-hover:text-accent transition-colors" aria-hidden="true" />
-          <span className="font-mono text-[12.5px]">{email}</span>
+          <Mail className="w-4 h-4 text-muted/70 group-hover:text-accent transition-colors" aria-hidden="true" />
+          <span className="font-mono text-[13px]">{email}</span>
         </a>
         <button
           type="button"
@@ -67,11 +67,11 @@ export const QuickContactBar: React.FC<QuickContactBarProps> = ({
       <div className="inline-flex items-center rounded-full bg-surface border border-border/80 text-text shadow-soft group transition-all hover:border-gold/60">
         <a
           href={`tel:${phone}`}
-          className="inline-flex items-center gap-1.5 pl-3 py-1.5 pr-2 hover:text-accent transition-colors"
+          className="inline-flex items-center gap-1.5 pl-3.5 py-2 pr-2 hover:text-accent transition-colors"
           title={isBn ? "সরাসরি কল করুন" : "Call direct"}
         >
-          <Phone className="w-3.5 h-3.5 text-muted/70 group-hover:text-accent transition-colors" aria-hidden="true" />
-          <span className="font-mono text-[12.5px]">{displayPhone}</span>
+          <Phone className="w-4 h-4 text-muted/70 group-hover:text-accent transition-colors" aria-hidden="true" />
+          <span className="font-mono text-[13px]">{displayPhone}</span>
         </a>
         <button
           type="button"
@@ -95,10 +95,10 @@ export const QuickContactBar: React.FC<QuickContactBarProps> = ({
         href={github}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border/80 text-muted hover:text-text hover:border-text/30 shadow-soft transition-all"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface border border-border/80 text-muted hover:text-text hover:border-text/30 shadow-soft transition-all"
         aria-label="BM Rifat GitHub Profile"
       >
-        <Github className="w-3.5 h-3.5" aria-hidden="true" />
+        <Github className="w-4 h-4" aria-hidden="true" />
         <span>GitHub</span>
       </a>
 
@@ -107,10 +107,10 @@ export const QuickContactBar: React.FC<QuickContactBarProps> = ({
         href={linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-border/80 text-muted hover:text-text hover:border-text/30 shadow-soft transition-all"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface border border-border/80 text-muted hover:text-text hover:border-text/30 shadow-soft transition-all"
         aria-label="BM Rifat LinkedIn Profile"
       >
-        <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+        <Linkedin className="w-4 h-4" aria-hidden="true" />
         <span>LinkedIn</span>
       </a>
     </div>

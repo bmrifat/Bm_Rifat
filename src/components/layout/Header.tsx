@@ -22,14 +22,14 @@ export const Header: React.FC = () => {
       {/* Brand / Left */}
       <Link
         href="/"
-        className="text-[14.5px] font-semibold text-text tracking-tight hover:opacity-75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-sm inline-flex items-center gap-2 shrink-0"
+        className="text-[15.5px] sm:text-base font-semibold text-text tracking-tight hover:opacity-75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded-sm inline-flex items-center gap-2 shrink-0"
       >
         <span className="w-2 h-2 rounded-full bg-accent/80" aria-hidden="true" />
         <span>{t("brand")}</span>
       </Link>
 
       {/* Right Nav */}
-      <nav className="flex flex-wrap items-center gap-x-2 sm:gap-x-3.5 gap-y-2 text-[13px] text-muted">
+      <nav className="flex flex-wrap items-center gap-x-2 sm:gap-x-3.5 gap-y-2 text-[13.5px] sm:text-sm text-muted">
         <Link
           href="/ventures"
           className={

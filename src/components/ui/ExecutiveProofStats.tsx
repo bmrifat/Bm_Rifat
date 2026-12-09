@@ -45,17 +45,17 @@ export const ExecutiveProofStats: React.FC<ExecutiveProofStatsProps> = ({ isBn =
             className="futuristic-card p-3.5 sm:p-4 rounded-xl border border-border/70 shadow-soft hover:border-gold/50 hover:shadow-glow hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden"
           >
             <div className="flex items-center justify-between gap-1 mb-2">
-              <span className="font-serif font-bold text-lg sm:text-xl text-text tracking-tight group-hover:text-gold transition-colors">
+              <span className="font-serif font-bold text-xl sm:text-2xl text-text tracking-tight group-hover:text-gold transition-colors">
                 {s.metric}
               </span>
-              <div className="w-7 h-7 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center text-gold/80 group-hover:text-gold group-hover:bg-gold/15 transition-colors">
-                <IconComponent className="w-3.5 h-3.5" aria-hidden="true" />
+              <div className="w-8 h-8 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center text-gold/80 group-hover:text-gold group-hover:bg-gold/15 transition-colors">
+                <IconComponent className="w-4 h-4" aria-hidden="true" />
               </div>
             </div>
-            <div className="text-[12px] font-medium text-text leading-tight mb-1">
+            <div className="text-[13px] sm:text-[13.5px] font-medium text-text leading-snug mb-1">
               {s.label}
             </div>
-            <div className="text-[10.5px] text-muted leading-tight line-clamp-1 font-mono">
+            <div className="text-xs text-muted leading-snug line-clamp-1 font-mono">
               {s.detail}
             </div>
           </div>

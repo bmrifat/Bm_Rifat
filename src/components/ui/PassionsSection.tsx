@@ -117,7 +117,7 @@ export function PassionsSection({
                 key={tab.id}
                 type="button"
                 onClick={() => setSelectedGroup(tab.id)}
-                className={`px-3 py-1 text-[11.5px] rounded-full transition-all duration-200 cursor-pointer font-medium ${
+                className={`px-3.5 py-1.5 text-xs sm:text-[13px] rounded-full transition-all duration-200 cursor-pointer font-medium ${
                   isActive
                     ? "bg-gold/15 text-gold border border-gold/40 shadow-xs font-semibold"
                     : "bg-surface/70 text-muted hover:text-text border border-border/70 hover:border-border"
@@ -152,18 +152,18 @@ export function PassionsSection({
                       <IconComponent className="w-4 h-4" />
                     </div>
 
-                    <span className="text-[10.5px] font-mono uppercase tracking-wider text-muted/70 bg-surface px-2 py-0.5 rounded-full border border-border/60">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-muted/80 bg-surface px-2.5 py-0.5 rounded-full border border-border/60">
                       {passion.category[loc]}
                     </span>
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-serif font-medium text-[15.5px] text-text group-hover:text-accent transition-colors pt-0.5">
+                  <h3 className="font-serif font-medium text-[16.5px] sm:text-[17.5px] text-text group-hover:text-accent transition-colors pt-0.5">
                     {passion.title[loc]}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-[13.5px] text-muted leading-relaxed">
+                  <p className="text-[14.5px] sm:text-[15px] text-muted leading-relaxed">
                     {passion.desc[loc]}
                   </p>
                 </div>
@@ -171,11 +171,11 @@ export function PassionsSection({
                 {/* Special Highlight for Do Nothing Passion */}
                 {isDoNothing && (
                   <div className="pt-2.5 border-t border-gold/30 mt-1 flex items-center justify-between flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-gold font-medium">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-gold font-medium">
                       <Sparkles className="w-3.5 h-3.5 text-gold shrink-0" aria-hidden="true" />
                       <span>{isBn ? "সর্বকালের প্রিয়তম প্যাশন · সচেতন স্থৈর্য" : "Most Cherished Pursuit · Conscious Stillness"}</span>
                     </span>
-                    <span className="text-[11px] font-serif text-gold/80 italic tracking-wide">
+                    <span className="text-xs font-serif text-gold/80 italic tracking-wide">
                       &ldquo;Il dolce far niente&rdquo;
                     </span>
                   </div>
@@ -187,7 +187,7 @@ export function PassionsSection({
                     <button
                       type="button"
                       onClick={() => setIsBookshelfOpen(true)}
-                      className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-gold hover:text-gold-subtle transition-colors cursor-pointer group/btn"
+                      className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-gold hover:text-gold-subtle transition-colors cursor-pointer group/btn"
                     >
                       <BookOpen className="w-3.5 h-3.5 text-gold/80" />
                       <span className="underline underline-offset-2">

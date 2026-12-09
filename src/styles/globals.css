@@ -33,7 +33,7 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-size: 16.5px;
+    font-size: 17px;
     line-height: 1.75;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
@@ -43,6 +43,7 @@
   /* Bengali typography adjustments */
   [lang="bn"],
   .font-bengali {
+    font-size: 17.5px;
     line-height: 1.85;
     font-style: normal !important;
   }

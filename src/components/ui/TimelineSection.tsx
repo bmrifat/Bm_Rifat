@@ -38,27 +38,27 @@ export function TimelineSection({ items, isBn = false }: TimelineSectionProps) {
 
               {/* Meta row: Period & Type Pill */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] font-semibold text-gold bg-gold/10 px-2.5 py-0.5 rounded-full border border-gold/30">
+                <span className="font-mono text-xs font-semibold text-gold bg-gold/10 px-2.5 py-0.5 rounded-full border border-gold/30">
                   {item.period}
                 </span>
 
-                <span className="text-[10px] font-mono uppercase tracking-wider text-muted/70 bg-surface px-2 py-0.5 rounded border border-border/70">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-muted/80 bg-surface px-2 py-0.5 rounded border border-border/70">
                   {typeLabel}
                 </span>
               </div>
 
               {/* Title & Organization */}
               <div className="space-y-0.5">
-                <h3 className="font-serif font-medium text-[16px] sm:text-[17px] text-text group-hover:text-accent transition-colors">
+                <h3 className="font-serif font-medium text-[17px] sm:text-[18px] text-text group-hover:text-accent transition-colors">
                   {item.title[loc]}
                 </h3>
-                <p className="text-[13.5px] font-medium text-muted/90">
+                <p className="text-[14.5px] font-medium text-muted/90">
                   {item.org[loc]}
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-[14px] text-muted leading-relaxed">
+              <p className="text-[15px] text-muted leading-relaxed">
                 {item.description[loc]}
               </p>
 
@@ -68,7 +68,7 @@ export function TimelineSection({ items, isBn = false }: TimelineSectionProps) {
                   {item.skills.map((skill, sIdx) => (
                     <span
                       key={sIdx}
-                      className="text-[11px] font-mono text-muted/80 bg-surface/80 border border-border/70 px-2 py-0.5 rounded-md"
+                      className="text-xs font-mono text-muted/85 bg-surface/80 border border-border/70 px-2.5 py-0.5 rounded-md"
                     >
                       {skill}
                     </span>
@@ -86,7 +86,7 @@ export function TimelineSection({ items, isBn = false }: TimelineSectionProps) {
           <button
             type="button"
             onClick={() => setShowAll(!showAll)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-text bg-surface border border-border hover:border-gold/50 hover:text-gold shadow-soft transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium text-text bg-surface border border-border hover:border-gold/50 hover:text-gold shadow-soft transition-all cursor-pointer"
           >
             <span>
               {showAll
