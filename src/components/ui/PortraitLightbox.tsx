@@ -78,12 +78,24 @@ export function PortraitLightbox({
 
   return (
     <>
-      {/* Compact Default Avatar Button */}
+      {/* Compact Futuristic HUD Avatar Frame */}
       <div className="relative group inline-block">
+        {/* Ambient orbital glow behind portrait */}
+        <div
+          aria-hidden="true"
+          className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-gold/30 via-transparent to-accent/25 opacity-50 group-hover:opacity-100 blur-md transition-opacity duration-300 pointer-events-none"
+        />
+
+        {/* HUD Corner Brackets */}
+        <span aria-hidden="true" className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 border-t-2 border-l-2 border-gold/70 rounded-tl-sm pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+        <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 border-t-2 border-r-2 border-gold/70 rounded-tr-sm pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <span aria-hidden="true" className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 border-b-2 border-l-2 border-gold/70 rounded-bl-sm pointer-events-none transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:translate-y-0.5" />
+        <span aria-hidden="true" className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 border-b-2 border-r-2 border-gold/70 rounded-br-sm pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="relative block rounded-2xl bg-gradient-to-br from-surface via-surface-subtle to-surface border border-gold/40 hover:border-gold p-1 shadow-soft transition-all duration-300 group-hover:scale-[1.03] cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold/50"
+          className="relative block rounded-2xl bg-gradient-to-br from-surface via-surface-subtle to-surface border border-gold/50 hover:border-gold p-1 shadow-soft transition-all duration-300 group-hover:scale-[1.02] cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold/50"
           aria-label={isBn ? "পূর্ণাঙ্গ ছবি দেখতে ক্লিক করুন" : "Click to view full photo"}
           title={isBn ? "পূর্ণাঙ্গ ছবি দেখতে ক্লিক করুন" : "Click to view full photo"}
         >
@@ -99,7 +111,7 @@ export function PortraitLightbox({
             />
             {/* Hover overlay hint */}
             <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-              <span className="p-1.5 rounded-full bg-black/60 text-white backdrop-blur-sm shadow-sm">
+              <span className="p-1.5 rounded-full bg-black/60 text-white backdrop-blur-sm shadow-sm border border-white/20">
                 <MaximizeIcon className="w-3.5 h-3.5" />
               </span>
             </div>
@@ -107,7 +119,7 @@ export function PortraitLightbox({
 
           {/* Small corner expand indicator */}
           <span
-            className="absolute -bottom-1 -right-1 bg-surface border border-gold/40 text-muted group-hover:text-gold rounded-full p-1 shadow-sm transition-colors"
+            className="absolute -bottom-1 -right-1 bg-surface border border-gold/50 text-muted group-hover:text-gold rounded-full p-1 shadow-sm transition-colors"
             aria-hidden="true"
           >
             <MaximizeIcon className="w-2.5 h-2.5" />

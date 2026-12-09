@@ -52,9 +52,9 @@ export default async function HomePage({
             isBn={isBn}
           />
 
-          <div className="flex flex-col items-end gap-2 text-right">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-[11.5px] bg-surface/90 border border-border/90 text-muted shadow-soft">
-              <span className="relative flex h-2 w-2">
+          <div className="flex flex-col items-end gap-1.5 text-right">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-[11.5px] futuristic-card border border-gold/30 text-muted shadow-soft">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-live" />
               </span>
@@ -63,39 +63,47 @@ export default async function HomePage({
               </span>
             </div>
 
-            <span className="text-[11px] font-mono uppercase tracking-wider text-muted/70">
-              Founder & System Architect
-            </span>
+            <div className="flex items-center gap-2 text-[10.5px] font-mono uppercase tracking-widest text-muted/70">
+              <span className="text-gold/90">SYS.ID // BM-01</span>
+              <span aria-hidden="true">·</span>
+              <span>23.8103° N, 90.4125° E</span>
+            </div>
           </div>
         </div>
 
         {/* Identity Headings */}
-        <div className="space-y-2">
-          <h1 className="text-3xl sm:text-[40px] font-semibold text-text tracking-tight font-serif leading-tight text-balance">
+        <div className="space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-gold/10 border border-gold/25 text-[10.5px] font-mono uppercase tracking-widest text-gold font-semibold">
+            <span>Founder &amp; System Architect</span>
+          </div>
+          <h1 className="text-3xl sm:text-[42px] font-semibold tracking-tight font-serif leading-tight text-balance bg-gradient-to-r from-text via-text to-gold bg-clip-text text-transparent">
             {profile.name}
           </h1>
-          <p className="text-[16.5px] sm:text-[18px] text-muted font-normal leading-snug text-balance">
+          <p className="text-[16.5px] sm:text-[18.5px] text-muted font-normal leading-snug text-balance">
             {profile.tagline[loc]}
           </p>
         </div>
 
         {/* Executive Bio */}
-        <p className="text-[16px] sm:text-[16.5px] text-text leading-[1.8] max-w-prose">
+        <p className="text-[16px] sm:text-[16.5px] text-text/90 leading-[1.8] max-w-prose">
           {profile.bio[loc]}
         </p>
 
         {/* Founder Thesis / Core Manifesto Box */}
         {profile.thesis && (
-          <div className="p-4 sm:p-5 rounded-xl bg-surface/80 border border-border/80 shadow-soft relative overflow-hidden">
+          <div className="futuristic-card p-5 sm:p-6 rounded-2xl border border-gold/30 shadow-soft relative overflow-hidden">
             <div className="absolute top-0 left-0 bottom-0 w-1 bg-gradient-to-b from-gold via-accent to-gold" />
-            <p className="text-[14.5px] sm:text-[15.5px] text-text/90 italic font-serif leading-relaxed pl-1">
+            <div className="flex items-center justify-between gap-2 pb-2 pl-2">
+              <span className="text-[10.5px] font-mono uppercase tracking-widest text-gold font-semibold">
+                [ CORE THESIS // SOVEREIGN MANIFESTO ]
+              </span>
+              <span className="text-[10px] font-mono text-muted/60 hidden sm:inline">
+                170M+ CITIZENS
+              </span>
+            </div>
+            <p className="text-[14.5px] sm:text-[16px] text-text/95 italic font-serif leading-relaxed pl-2">
               &ldquo;{profile.thesis[loc]}&rdquo;
             </p>
-            <div className="mt-3 flex items-center gap-2 text-[11px] uppercase font-mono tracking-wider text-muted/80 pl-1">
-              <span className="text-gold font-medium">Core Thesis</span>
-              <span>·</span>
-              <span>Health Infrastructure for 170M+ People</span>
-            </div>
           </div>
         )}
 
@@ -128,25 +136,25 @@ export default async function HomePage({
           </span>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           {ventures.map((venture) => (
             <div
               key={venture.slug}
-              className="group relative -mx-3 sm:-mx-4 p-4 sm:p-4.5 rounded-xl bg-surface/50 hover:bg-surface hover:shadow-soft border border-border/60 hover:border-gold/50 hover:-translate-y-0.5 transition-all duration-200"
+              className="futuristic-card group relative p-4.5 sm:p-5 rounded-xl hover:shadow-glow border border-border/70 hover:border-gold/50 hover:-translate-y-0.5 transition-all duration-300"
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-4">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link
                       href={`/ventures/${venture.slug}`}
-                      className="font-medium text-[16.5px] text-text group-hover:text-accent transition-colors inline-flex items-center gap-1.5"
+                      className="font-medium text-[16.5px] text-text group-hover:text-gold transition-colors inline-flex items-center gap-1.5"
                     >
                       <span className="font-serif">{venture.name[loc]}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-muted/40 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-muted/40 group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" aria-hidden="true" />
                     </Link>
 
                     {/* Architecture tag */}
-                    <span className="text-[10.5px] font-mono uppercase tracking-wider text-muted/70 bg-surface-subtle px-2 py-0.5 rounded border border-border/60">
+                    <span className="text-[10.5px] font-mono uppercase tracking-wider text-gold/90 bg-gold/10 px-2 py-0.5 rounded border border-gold/25">
                       {venture.slug === "sasthosathi"
                         ? "Sovereign Patient AI"
                         : "Clinical Management OS"}
@@ -178,21 +186,21 @@ export default async function HomePage({
             </h2>
           </div>
 
-          <div className="space-y-3.5 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             {profile.operatingPrinciples.map((item, idx) => (
               <div
                 key={idx}
-                className="p-3.5 sm:p-4 rounded-xl bg-surface/40 border border-border/60 hover:bg-surface hover:border-border/80 transition-colors space-y-1"
+                className="futuristic-card p-4 rounded-xl border border-border/70 hover:border-gold/40 hover:-translate-y-0.5 transition-all duration-300 space-y-2"
               >
-                <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[12px] text-gold font-bold">
-                    {item.num}.
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-gold font-bold px-2 py-0.5 rounded bg-gold/10 border border-gold/25">
+                    0{idx + 1} // {item.num}
                   </span>
-                  <h3 className="font-serif font-medium text-[15px] text-text">
-                    {item.title[loc]}
-                  </h3>
                 </div>
-                <p className="text-[14px] text-muted leading-relaxed pl-5">
+                <h3 className="font-serif font-medium text-[15px] text-text leading-snug">
+                  {item.title[loc]}
+                </h3>
+                <p className="text-[13px] text-muted leading-relaxed">
                   {item.desc[loc]}
                 </p>
               </div>

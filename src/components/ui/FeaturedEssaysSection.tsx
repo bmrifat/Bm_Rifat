@@ -20,7 +20,7 @@ export const FeaturedEssaysSection: React.FC<FeaturedEssaysSectionProps> = ({
       {featured.map((post) => (
         <article
           key={post.slug}
-          className="group relative -mx-3 sm:-mx-4 p-4 sm:p-4.5 rounded-xl bg-surface/40 hover:bg-surface hover:shadow-soft border border-border/60 hover:border-gold/50 hover:-translate-y-0.5 transition-all duration-200"
+          className="futuristic-card group relative p-4 sm:p-5 rounded-xl hover:shadow-glow border border-border/70 hover:border-gold/50 hover:-translate-y-0.5 transition-all duration-300"
         >
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-muted/70">

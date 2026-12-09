@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
+import { FuturisticSpotlight } from "@/components/ui/FuturisticSpotlight";
 import clsx from "clsx";
 import "@/styles/globals.css";
 
@@ -114,10 +115,25 @@ export default async function LocaleLayout({
             {/* Sovereign Privacy-Preserving Telemetry Tracker */}
             <AnalyticsTracker />
 
+            {/* Futuristic Cursor Spotlight */}
+            <FuturisticSpotlight />
+
+            {/* Futuristic Architectural Blueprint Grid */}
+            <div
+              aria-hidden="true"
+              className="fixed inset-0 bg-grid-pattern pointer-events-none -z-20"
+            />
+
+            {/* Top Hairline Laser Accent */}
+            <div
+              aria-hidden="true"
+              className="fixed top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-gold/70 to-transparent z-50 pointer-events-none"
+            />
+
             {/* Ambient luxury radial glow */}
             <div
               aria-hidden="true"
-              className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-80 bg-gradient-to-b from-gold/[0.06] via-gold/[0.02] to-transparent pointer-events-none blur-3xl -z-10"
+              className="fixed -top-12 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 bg-gradient-to-b from-gold/[0.09] via-gold/[0.03] to-transparent pointer-events-none blur-3xl -z-10"
             />
 
             {/* Skip link */}
@@ -129,7 +145,7 @@ export default async function LocaleLayout({
             </a>
 
             {/* Sticky subtle glassmorphic header container */}
-            <div className="sticky top-0 z-40 backdrop-blur-md bg-bg/85 border-b border-border/60 transition-colors">
+            <div className="sticky top-0 z-40 backdrop-blur-xl bg-bg/75 border-b border-border/60 transition-colors">
               <div className="max-w-reading mx-auto px-6 sm:px-8 transition-all duration-300">
                 <Header />
               </div>

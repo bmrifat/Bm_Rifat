@@ -36,24 +36,26 @@ export const ExecutiveProofStats: React.FC<ExecutiveProofStatsProps> = ({ isBn =
   ];
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-2">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-2">
       {stats.map((s, idx) => {
         const IconComponent = s.icon;
         return (
           <div
             key={idx}
-            className="p-3 sm:p-3.5 rounded-xl bg-surface/50 border border-border/70 shadow-soft hover:bg-surface hover:border-gold/40 hover:-translate-y-0.5 transition-all group"
+            className="futuristic-card p-3.5 sm:p-4 rounded-xl border border-border/70 shadow-soft hover:border-gold/50 hover:shadow-glow hover:-translate-y-0.5 transition-all duration-300 group overflow-hidden"
           >
-            <div className="flex items-center justify-between gap-1 mb-1.5">
-              <span className="font-serif font-bold text-base sm:text-lg text-text tracking-tight group-hover:text-accent transition-colors">
+            <div className="flex items-center justify-between gap-1 mb-2">
+              <span className="font-serif font-bold text-lg sm:text-xl text-text tracking-tight group-hover:text-gold transition-colors">
                 {s.metric}
               </span>
-              <IconComponent className="w-3.5 h-3.5 text-muted/60 group-hover:text-accent transition-colors" aria-hidden="true" />
+              <div className="w-7 h-7 rounded-lg bg-gold/10 border border-gold/25 flex items-center justify-center text-gold/80 group-hover:text-gold group-hover:bg-gold/15 transition-colors">
+                <IconComponent className="w-3.5 h-3.5" aria-hidden="true" />
+              </div>
             </div>
-            <div className="text-[11.5px] font-medium text-text leading-tight mb-0.5">
+            <div className="text-[12px] font-medium text-text leading-tight mb-1">
               {s.label}
             </div>
-            <div className="text-[10px] text-muted leading-tight line-clamp-1 font-mono">
+            <div className="text-[10.5px] text-muted leading-tight line-clamp-1 font-mono">
               {s.detail}
             </div>
           </div>

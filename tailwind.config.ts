@@ -38,7 +38,7 @@ const config: Config = {
         4.5: "1.125rem",
       },
       maxWidth: {
-        reading: "680px",
+        reading: "760px",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0, 0, 0, 0.04)",

@@ -99,6 +99,53 @@
   animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Futuristic architectural coordinate grid */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(143, 99, 25, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 99, 25, 0.06) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(223, 177, 91, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 177, 91, 0.055) 1px, transparent 1px);
+}
+
+/* Futuristic glassmorphic card with top-edge light reflection */
+.futuristic-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .futuristic-card {
+  background: linear-gradient(180deg, rgba(28, 27, 24, 0.75) 0%, rgba(21, 20, 18, 0.55) 100%);
+}
+
+.futuristic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(223, 177, 91, 0.28), transparent 45%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 250ms ease;
+}
+
+.futuristic-card:hover::before {
+  opacity: 1;
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
