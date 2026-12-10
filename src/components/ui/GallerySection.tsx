@@ -170,7 +170,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
             tabIndex={0}
             role="button"
             aria-label={`${item.title[loc]} - ${isBn ? "বড় করে দেখুন" : "View media"}`}
-            className="group relative rounded-xl overflow-hidden bg-surface border border-border/80 hover:border-gold/60 shadow-soft hover:shadow-glow transition-all duration-300 cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="futuristic-card group relative rounded-xl overflow-hidden border border-border/80 hover:border-gold/60 shadow-soft hover:shadow-glow transition-all duration-300 cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {/* Visual Media Container */}
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-subtle">
@@ -219,15 +219,15 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                     </>
                   )}
                 </div>
-                <h3 className="text-[14.5px] sm:text-[15px] font-medium text-white tracking-tight line-clamp-1 font-serif">
+                <h3 className="text-[15.5px] sm:text-[16.5px] font-medium text-white tracking-tight line-clamp-1 font-serif">
                   {item.title[loc]}
                 </h3>
               </div>
             </div>
 
             {/* Bottom Card Caption & Tags */}
-            <div className="p-3 sm:p-3.5 bg-surface space-y-2 flex-1 flex flex-col justify-between">
-              <p className="text-[13px] text-muted line-clamp-2 leading-relaxed">
+            <div className="p-3.5 sm:p-4 bg-surface/80 space-y-2.5 flex-1 flex flex-col justify-between">
+              <p className="text-[14px] text-muted line-clamp-2 leading-relaxed">
                 {item.caption[loc]}
               </p>
 
@@ -235,7 +235,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                 {item.tags.slice(0, 3).map((tag, tIdx) => (
                   <span
                     key={tIdx}
-                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-subtle text-muted/90 border border-border/60"
+                    className="text-xs font-mono px-2 py-0.5 rounded bg-surface-subtle text-muted/90 border border-border/60"
                   >
                     #{tag}
                   </span>

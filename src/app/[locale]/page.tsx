@@ -15,6 +15,7 @@ import { GallerySection } from "@/components/ui/GallerySection";
 import { QuickContactBar } from "@/components/ui/QuickContactBar";
 import { ExecutiveProofStats } from "@/components/ui/ExecutiveProofStats";
 import { FeaturedEssaysSection } from "@/components/ui/FeaturedEssaysSection";
+import { SystemStackMatrix } from "@/components/ui/SystemStackMatrix";
 import {
   ArrowUpRight,
   ShieldCheck,
@@ -122,16 +123,17 @@ export default async function HomePage({
       </section>
 
       {/* 2. VENTURES (SOVEREIGN PLATFORMS) */}
-      <section className="space-y-4 pt-10 border-t border-border/70">
-        <div className="flex items-center justify-between pb-1">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-muted/70">01</span>
-            <span className="text-border">/</span>
+      <section className="space-y-5 pt-10 border-t border-border/70">
+        <div className="flex items-center justify-between gap-3 pb-1">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="font-mono text-xs text-gold font-semibold">01</span>
+            <span className="text-border">//</span>
             <h2 className="text-xs sm:text-[13px] uppercase tracking-[0.14em] text-muted/90 font-semibold">
               {isBn ? "উদ্যোগ ও প্ল্যাটফর্মসমূহ" : "Ventures & Platforms"}
             </h2>
           </div>
-          <span className="text-xs text-muted/70 font-mono">
+          <div className="hidden sm:block flex-1 h-px bg-gradient-to-r from-border/80 to-transparent" aria-hidden="true" />
+          <span className="text-xs text-muted/70 font-mono shrink-0">
             {ventures.length} {isBn ? "টি অবকাঠামো প্ল্যাটফর্ম" : "Sovereign Systems"}
           </span>
         </div>
@@ -173,6 +175,9 @@ export default async function HomePage({
             </div>
           ))}
         </div>
+
+        {/* Sovereign Architecture Telemetry Matrix */}
+        <SystemStackMatrix isBn={isBn} />
       </section>
 
       {/* 3. OPERATING PRINCIPLES (THE FOUNDER'S PHILOSOPHY) */}

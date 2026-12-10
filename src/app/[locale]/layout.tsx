@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { FuturisticSpotlight } from "@/components/ui/FuturisticSpotlight";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import clsx from "clsx";
 import "@/styles/globals.css";
 
@@ -117,6 +118,9 @@ export default async function LocaleLayout({
 
             {/* Futuristic Cursor Spotlight */}
             <FuturisticSpotlight />
+
+            {/* Live Scroll Progress Laser Bar */}
+            <ScrollProgressBar />
 
             {/* Futuristic Architectural Blueprint Grid */}
             <div
