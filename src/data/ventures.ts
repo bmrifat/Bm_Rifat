@@ -73,7 +73,7 @@ export const ventures: MinimalVenture[] = [
         "পরিবারের সদস্যদের পুরনো মেডিকেল রেকর্ড সাজিয়ে রাখার ডিজিটাল ভল্ট।",
       ],
     },
-    builtWith: "Next.js 15, TypeScript, Tailwind CSS, Prisma, NextAuth, Zod, Cloudflare R2, Google Gemini, Edge TTS.",
+    builtWith: "Next.js 15, TypeScript, Tailwind CSS, Prisma, NextAuth, Zod, Cloudflare R2, AI-Powered Vision & NLP, Edge TTS.",
     engineeringNotes: {
       en: [
         "Multi-model AI fallback cascade: Fast vision OCR runs on tight latency budgets (3.5s) with automatic failover to higher-capacity models.",
@@ -154,7 +154,7 @@ export const ventures: MinimalVenture[] = [
         "আন্তর্জাতিক এফএইচআইআর (FHIR) ডেটা এক্সপোর্ট।",
       ],
     },
-    builtWith: "Next.js 15, TypeScript, Tailwind CSS, Node.js / Express, MySQL with Tenant Guards, JWT httpOnly cookies, Gemini Flash.",
+    builtWith: "Next.js 15, TypeScript, Tailwind CSS, Node.js / Express, MySQL with Tenant Guards, JWT httpOnly cookies, AI-Powered OCR.",
     engineeringNotes: {
       en: [
         "Server-side role enforcement: Access boundaries are validated strictly at the API and repository layer, never deferred to UI state.",

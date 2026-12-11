@@ -38,7 +38,7 @@ export function VentureArchitecturePreview({
           },
           {
             icon: Cpu,
-            label: isBn ? "জেমিনাই ভিশন ওসিআর" : "Gemini Vision OCR",
+            label: isBn ? "এআই চালিত ভিশন ওসিআর" : "AI-Powered Vision OCR",
             detail: isBn ? "হাতের লেখা ডাক্তার প্রেসক্রিপশন এক্সট্রাকশন" : "Handwritten Medical OCR",
           },
           {
@@ -183,7 +183,7 @@ export function VentureArchitecturePreview({
         {
           icon: Cpu,
           label: isBn ? "ওসিআর রিপোর্ট" : "Prior Lab OCR",
-          detail: isBn ? "আগের প্রেসক্রিপশন ও রিপোর্টের স্বয়ংক্রিয় সারাংশ" : "Gemini Lab Synthesis",
+          detail: isBn ? "আগের প্রেসক্রিপশন ও রিপোর্টের স্বয়ংক্রিয় সারাংশ" : "AI-Powered Lab Synthesis",
         },
         {
           icon: Activity,

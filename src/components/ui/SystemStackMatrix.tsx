@@ -14,7 +14,7 @@ export const SystemStackMatrix: React.FC<SystemStackMatrixProps> = ({
     {
       code: "NODE_01",
       title: isBn ? "মাল্টি-মডেল AI ক্যাসকেড" : "Multi-Model AI Cascade",
-      spec: isBn ? "Gemini Flash → Pro → রুল-ইঞ্জিন" : "Gemini Flash → Pro → Rule Engine",
+      spec: isBn ? "এআই চালিত মাল্টি-মডেল → রুল-ইঞ্জিন" : "AI-Powered Cascade → Rule Engine",
       status: "99.98% SLA",
       icon: Cpu,
     },

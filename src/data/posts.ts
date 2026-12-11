@@ -19,7 +19,7 @@ export const posts: Post[] = [
 When building **SasthoSathi**, our primary constraint was clinical reliability. If a patient in a rural district with intermittent 3G coverage submits a laboratory report for interpretation, the system cannot hang on a 15-second cold start from a large multimodal model, nor can it fail silently if an upstream API quota triggers rate limiting.
 
 ### 1. The Single Model Fallacy
-Most AI prototypes wrap a single endpoint (\`gemini-1.5-pro\` or \`gpt-4o\`). In production healthcare applications, this creates three unacceptable vulnerabilities:
+Most AI prototypes wrap a single LLM endpoint. In production healthcare applications, this creates three unacceptable vulnerabilities:
 1. **Unpredictable Latency:** Heavy multimodal models experience 99th-percentile latency spikes exceeding 12 seconds during peak hours.
 2. **Quota Exhaustion:** Burst traffic can exhaust tier limits instantly, leaving critical queries unserviced.
 3. **Overkill for Deterministic Tasks:** Asking a massive reasoning model to extract blood glucose numbers is financially and computationally inefficient.
@@ -29,9 +29,9 @@ We engineered a 3-tier cascade:
 \`\`\`
 Client Report Upload
         ↓
-[ Tier 1: Fast OCR + Vision Specialized (Gemini Flash) ]
+[ Tier 1: Fast AI-Powered OCR + Vision Specialized ]
         ↓ (Timeout: 3500ms or 5xx)
-[ Tier 2: Resilient Primary (Gemini Pro) ]
+[ Tier 2: Resilient AI Reasoning Engine ]
         ↓ (Timeout: 5000ms or 429)
 [ Tier 3: Deterministic Rule-Based Parser + Notification ]
 \`\`\`
@@ -53,8 +53,8 @@ Never rely on prompt instructions like *"do not prescribe drugs"* alone. In Sast
 
 ### ২. ফলব্যাক ক্যাসকেড কাঠামো
 আমরা ৩-স্তরের একটি আর্কিটেকচার তৈরি করেছি:
-- **প্রথম স্তর (Gemini Flash):** সুপার-ফাস্ট রেসপন্স (৩.৫ সেকেন্ড সর্বোচ্চ)।
-- **দ্বিতীয় স্তর (Gemini Pro):** জটিল ব্যাখ্যার প্রয়োজন হলে বা প্রথম স্তরে ত্রুটি দেখা দিলে।
+- **প্রথম স্তর (এআই চালিত ফাস্ট ওসিআর):** সুপার-ফাস্ট রেসপন্স (৩.৫ সেকেন্ড সর্বোচ্চ)।
+- **দ্বিতীয় স্তর (এআই রিজনিং ইঞ্জিন):** জটিল ব্যাখ্যার প্রয়োজন হলে বা প্রথম স্তরে ত্রুটি দেখা দিলে।
 - **তৃতীয় স্তর (রুল-বেসড পার্সার):** ব্যাকআপ ব্যবস্থা ও ম্যানুয়াল নির্দেশনা।
 
 ### ৩. কঠোর নিরাপত্তা ফিল্টার

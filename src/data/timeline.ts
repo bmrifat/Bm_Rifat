@@ -12,7 +12,7 @@ export const timeline: TimelineItem[] = [
       bn: "স্বাস্থ্য সাথী",
     },
     description: {
-      en: "Architecting a Bengali-first patient health companion with Gemini AI fallback cascade, speech synthesis, and emergency response infrastructure.",
+      en: "Architecting a Bengali-first patient health companion with an AI-powered fallback cascade, speech synthesis, and emergency response infrastructure.",
       bn: "বাংলা-ভিত্তিক স্বাস্থ্য প্ল্যাটফর্মের স্থাপত্য ডিজাইন ও পরিচালনা; এআই ল্যাব রিপোর্ট অ্যানালাইসিস এবং জরুরি সেবার ডিজিটাল ডিরেক্টরি।",
     },
     skills: ["System Architecture", "Next.js", "AI Integration", "Product Strategy"],
@@ -29,7 +29,7 @@ export const timeline: TimelineItem[] = [
       bn: "ডকক্লিনিক (ক্লিনিক ম্যানেজমেন্ট সিস্টেম)",
     },
     description: {
-      en: "Engineered multi-tenant clinic management system, smart prescription desk with Gemini Flash OCR, and concurrency-safe queue allocation.",
+      en: "Engineered multi-tenant clinic management system, smart prescription desk with AI-powered OCR, and concurrency-safe queue allocation.",
       bn: "মাল্টি-টেন্যান্ট ক্লিনিক সফটওয়্যার ও প্রেসক্রিপশন ডেস্ক তৈরি; প্রেসক্রিপশন ওসিআর ও সিরিয়াল শিডিউলিং।",
     },
     skills: ["Multi-Tenancy", "TypeScript", "MySQL", "RBAC", "Next.js"],
